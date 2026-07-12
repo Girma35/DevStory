@@ -1,0 +1,92 @@
+{
+  "name": "devstory",
+  "displayName": "DevStory",
+  "description": "Automatic developer productivity tracking — sessions, file activity, timeline, and daily stats.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devstory-sidebar",
+          "title": "DevStory",
+          "icon": "$(history)"
+        }
+      ]
+    },
+    "views": {
+      "devstory-sidebar": [
+        {
+          "type": "webview",
+          "id": "devstory.timeline",
+          "name": "Timeline"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devstory.showTimeline",
+        "title": "DevStory: Show Timeline"
+      },
+      {
+        "command": "devstory.startSession",
+        "title": "DevStory: Start Session"
+      },
+      {
+        "command": "devstory.endSession",
+        "title": "DevStory: End Session"
+      },
+      {
+        "command": "devstory.showStats",
+        "title": "DevStory: Show Stats"
+      },
+      {
+        "command": "devstory.clearData",
+        "title": "DevStory: Clear All Data"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "build:dev": "node esbuild.js --dev",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "typecheck": "tsc --noEmit",
+    "compile-tests": "tsc -p tsconfig.json --outDir out",
+    "pretest": "npm run build:dev && npm run compile-tests && npm run lint",
+    "test": "node ./out/test/runTest.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/test-electron": "^2.3.8",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.3.0",
+    "typescript": "^5.3.3",
+    "vsce": "^2.15.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/devstory"
+  }
+}

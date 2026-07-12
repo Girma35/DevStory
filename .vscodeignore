@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+.eslintrc.json
+esbuild.js
+tsconfig.json
+node_modules/
+out/
+yarn.lock
+**/*.ts.map
+**/*.d.ts
+**/tsconfig.tsbuildinfo
